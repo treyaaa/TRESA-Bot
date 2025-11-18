@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.chatbox {
+  background: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+  background: #ffffff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  position: relative;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #111111;
+}
+
+main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fafafa;
+  min-height: 300px;
+  max-height: 500px;
+}
+
+.msg {
+  padding: 12px 18px;
+  border-radius: 18px;
+  max-width: 85%;
+  word-wrap: break-word;
+  line-height: 1.5;
+  animation: slideIn 0.3s ease-out;
+}
+
+.msg b {
+  font-weight: 700;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user {
+  background: #111111;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #ffffff;
+  color: #111111;
+  align-self: flex-start;
+  border: 1px solid #e0e0e0;
+}
+
+.waiting {
+  opacity: 0.5;
+}
+
+form {
+  display: flex;
+  border-top: 1px solid #e0e0e0;
+  background: #ffffff;
+}
+
+input {
+  flex: 1;
+  border: none;
+  padding: 15px 20px;
+  outline: none;
+  background: transparent;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+input:focus {
+  background: #fafafa;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+button {
+  background: #111111;
+  border: none;
+  padding: 15px 30px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #333333;
+}
+
+button:active {
+  background: #222222;
+}
+
+/* Scrollbar styling */
+main::-webkit-scrollbar {
+  width: 6px;
+}
+
+main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+main::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Footer styling */
+.chatbox > div:last-child {
+  text-align: center;
+  padding: 8px;
+  font-size: 10px;
+  color: #999;
+  border-top: 1px solid #e0e0e0;
+  background: #fafafa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  .chatbox {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+  
+  header h2 {
+    font-size: 1.2em;
+  }
+  
+  main {
+    min-height: 250px;
+    max-height: 400px;
+  }
+  
+  .msg {
+    max-width: 90%;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+  
+  button {
+    padding: 12px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h2 {
+    font-size: 1em;
+  }
+  
+  .msg {
+    font-size: 13px;
+  }
+  
+  header {
+    padding: 15px;
+  }
+}
